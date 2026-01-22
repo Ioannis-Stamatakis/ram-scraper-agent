@@ -50,10 +50,12 @@ class RAMPriceAgent:
         """
         try:
             # Format user prompt
+            module_text = "module" if modules == 1 else "modules/kit"
             user_prompt = USER_PROMPT_TEMPLATE.format(
                 ram_type=ram_type,
                 size=size,
-                modules=modules
+                modules=modules,
+                module_text=module_text
             )
 
             logger.info(f"Starting search: {ram_type} {size} ({modules} modules)")

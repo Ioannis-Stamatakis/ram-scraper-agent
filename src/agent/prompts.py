@@ -22,7 +22,7 @@ Always be helpful and provide clear explanations of the results.
 USER_PROMPT_TEMPLATE = """Please find the best prices for the following RAM:
 - Type: {ram_type}
 - Size: {size}
-- Modules: {modules} {"module" if modules == 1 else "modules/kit"}
+- Modules: {modules} {module_text}
 
 Search all available Greek e-commerce sites and show me the top 5 best deals ranked by price per GB.
 """

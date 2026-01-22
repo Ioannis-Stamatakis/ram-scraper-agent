@@ -4,13 +4,12 @@ from decimal import Decimal, InvalidOperation
 from typing import Optional
 from urllib.parse import quote_plus
 
+import undetected_chromedriver as uc
 from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import TimeoutException, WebDriverException
-from webdriver_manager.chrome import ChromeDriverManager
 from bs4 import BeautifulSoup
 from tenacity import retry, stop_after_attempt, wait_exponential
 
@@ -29,20 +28,22 @@ class BaseScraper(ABC):
         self.config = settings.get_site_config(site_name)
         self.driver: Optional[webdriver.Chrome] = None
 
-    def _setup_driver(self) -> webdriver.Chrome:
-        """Setup Selenium Chrome WebDriver with headless configuration."""
-        options = Options()
-        options.add_argument('--headless')
+    def _setup_driver(self) -> uc.Chrome:
+        """Setup undetected Chrome WebDriver to bypass bot detection."""
+        options = uc.ChromeOptions()
         options.add_argument('--no-sandbox')
         options.add_argument('--disable-dev-shm-usage')
         options.add_argument('--disable-gpu')
         options.add_argument('--lang=el-GR')
-        options.add_argument('--accept-language=el-GR,el,en-US,en')
-        options.add_argument('user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36')
+        # Note: headless mode disabled - Cloudflare detects headless browsers
+        # Running in visible mode for better success rate
 
         try:
-            service = Service(ChromeDriverManager().install())
-            driver = webdriver.Chrome(service=service, options=options)
+            driver = uc.Chrome(
+                options=options,
+                headless=False,  # Run visible to avoid detection
+                use_subprocess=True
+            )
             driver.set_page_load_timeout(self.config.get('timeout', 10))
             return driver
         except Exception as e:
