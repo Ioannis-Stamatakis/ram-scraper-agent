@@ -1,0 +1,60 @@
+sites:
+  skroutz:
+    name: "Skroutz.gr"
+    base_url: "https://www.skroutz.gr"
+    search_url: "https://www.skroutz.gr/search?keyphrase={query}"
+    selectors:
+      product_card: "li.cf.card"
+      product_name: "h2 a"
+      price: "a.js-sku-link strong"
+      product_link: "h2 a"
+    rate_limit:
+      calls: 5
+      period: 60
+    timeout: 10
+
+  plaisio:
+    name: "Plaisio.gr"
+    base_url: "https://www.plaisio.gr"
+    search_url: "https://www.plaisio.gr/search?q={query}"
+    category_url: "https://www.plaisio.gr/pc-perifereiaka/memory"
+    selectors:
+      product_card: "div.product-box"
+      product_name: "h3.product-title a"
+      price: "span.price"
+      product_link: "h3.product-title a"
+      availability: "span.availability"
+    rate_limit:
+      calls: 5
+      period: 60
+    timeout: 10
+
+  eshop:
+    name: "e-shop.gr"
+    base_url: "https://www.e-shop.gr"
+    search_url: "https://www.e-shop.gr/search/{query}"
+    selectors:
+      product_card: "div.plp-product"
+      product_name: "h3.product-title"
+      price: "span.web-price"
+      product_link: "a.product-link"
+      availability: "span.stock-status"
+    rate_limit:
+      calls: 5
+      period: 60
+    timeout: 10
+
+  public:
+    name: "Public.gr"
+    base_url: "https://www.public.gr"
+    search_url: "https://www.public.gr/search/?text={query}"
+    selectors:
+      product_card: "div.product-item"
+      product_name: "h3.product-name a"
+      price: "span.price-value"
+      product_link: "h3.product-name a"
+      availability: "span.availability-status"
+    rate_limit:
+      calls: 5
+      period: 60
+    timeout: 10
